@@ -1,0 +1,1423 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nexus Earn — ইউজার ও গোপন অ্যাডমিন প্যানেল</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --card: #131a2a;
+      --card-2: #192237;
+      --text: #f3f6fc;
+      --muted: #9aa7c2;
+      --primary: #22c55e;
+      --primary-dark: #16a34a;
+      --accent: #38bdf8;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --border: rgba(255, 255, 255, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(180deg, #090d16 0%, var(--bg) 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 16px;
+    }
+
+    .container {
+      max-width: 560px;
+      margin: 0 auto;
+      padding-bottom: 84px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 14px 16px;
+      border-radius: 16px;
+      margin-bottom: 14px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .brand h1 {
+      font-size: 1.15rem;
+      color: var(--primary);
+    }
+
+    .brand p {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .badge {
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .badge-pending {
+      background: rgba(245, 158, 11, 0.16);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+
+    .badge-active {
+      background: rgba(34, 197, 94, 0.16);
+      color: #4ade80;
+      border: 1px solid rgba(34, 197, 94, 0.35);
+    }
+
+    .badge-rejected {
+      background: rgba(239, 68, 68, 0.16);
+      color: #f87171;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 0.85rem;
+      line-height: 1.45;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .tab-btn {
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--muted);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #06210f;
+      border-color: var(--primary);
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--accent);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 11px 14px;
+      border: none;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #05200e;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #051926;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .btn-secondary {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-sm {
+      width: auto;
+      padding: 7px 12px;
+      font-size: 0.8rem;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .stats-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .stat-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .stat-value {
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-top: 4px;
+      color: var(--primary);
+    }
+
+    .video-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .video-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      padding: 12px;
+      border-radius: 12px;
+      gap: 10px;
+    }
+
+    .ref-box {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .ref-box input {
+      flex: 1;
+    }
+
+    .history-item, .admin-item {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+      font-size: 0.85rem;
+    }
+
+    .row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 8px;
+    }
+
+    .row-between {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .msg-banner {
+      padding: 10px 12px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      font-size: 0.85rem;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #bae6fd;
+      display: none;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: #0e1422;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 6px;
+      z-index: 20;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 6px 10px;
+      border-radius: 8px;
+    }
+
+    .nav-btn.active {
+      color: var(--primary);
+      background: rgba(34, 197, 94, 0.12);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 520px) {
+      .stats-grid-3, .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <div class="brand">
+        <h1>Nexus Earn</h1>
+        <p id="modeSubtitle">ইউজার প্যানেল</p>
+      </div>
+      <div class="top-actions">
+        <button id="openAdminPinBtn" class="btn btn-secondary btn-sm" type="button">অ্যাডমিন</button>
+        <div id="topSessionArea"></div>
+      </div>
+    </div>
+
+    <div id="appNotice" class="msg-banner"></div>
+
+    <!-- ADMIN PIN GATE -->
+    <section id="adminPinSection" class="card hidden">
+      <div class="card-title">গোপন অ্যাডমিন পিন দিন</div>
+      <form id="adminPinForm">
+        <div class="form-group">
+          <label for="adminPinInput">পাসওয়ার্ড</label>
+          <input id="adminPinInput" type="password" placeholder="অ্যাডমিন পিন লিখুন" required />
+        </div>
+        <div class="row">
+          <button class="btn btn-accent btn-sm" type="submit">অ্যাডমিন প্যানেলে যান</button>
+          <button id="cancelAdminPinBtn" class="btn btn-secondary btn-sm" type="button">বাতিল</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- STEALTH ADMIN PANEL -->
+    <section id="adminSection" class="hidden">
+      <div class="stats-grid-3">
+        <div class="stat-box">
+          <div class="stat-label">আলাদা অ্যাডমিন ব্যালেন্স</div>
+          <div id="admBalance" class="stat-value">৳০</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">মোট ইউজার</div>
+          <div id="admTotalUsers" class="stat-value">০</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">পেন্ডিং রিকোয়েস্ট</div>
+          <div id="admPendingReqs" class="stat-value">০</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">নম্বর দিয়ে ইউজার সার্চ ও নীরব আপডেট</div>
+        <div class="ref-box" style="margin-top: 0; margin-bottom: 10px;">
+          <input id="admPhoneSearch" type="tel" placeholder="মোবাইল নম্বর দিয়ে খুঁজুন" />
+          <button id="admClearSearchBtn" class="btn btn-secondary btn-sm" type="button">সব</button>
+        </div>
+        <div id="admUsersList"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">নতুন ইউজার যুক্ত করুন</div>
+        <form id="admAddUserForm">
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="newUName">নাম</label>
+              <input id="newUName" type="text" placeholder="ইউজারের নাম" required />
+            </div>
+            <div class="form-group">
+              <label for="newUPhone">মোবাইল নম্বর</label>
+              <input id="newUPhone" type="tel" maxlength="11" placeholder="01XXXXXXXXX" required />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="newUPass">পাসওয়ার্ড</label>
+              <input id="newUPass" type="text" value="1234" required />
+            </div>
+            <div class="form-group">
+              <label for="newUBalance">শুরুর ব্যালেন্স (৳)</label>
+              <input id="newUBalance" type="number" value="500" required />
+            </div>
+          </div>
+          <button class="btn btn-primary" type="submit">ইউজার যোগ করুন</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-title">এক্টিভেশন ও উইথড্র রিকোয়েস্ট</div>
+        <div id="admRequestsList"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">বোনাস, টাস্ক ও ফি সেটিংস</div>
+        <form id="admSettingsForm">
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="setWelcome">ওয়েলকাম বোনাস (৳)</label>
+              <input id="setWelcome" type="number" required />
+            </div>
+            <div class="form-group">
+              <label for="setRef">রেফার বোনাস (৳)</label>
+              <input id="setRef" type="number" required />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="setVideoReward">প্রতি ভিডিও আয় (৳)</label>
+              <input id="setVideoReward" type="number" required />
+            </div>
+            <div class="form-group">
+              <label for="setActivationFee">এক্টিভেশন ফি (৳)</label>
+              <input id="setActivationFee" type="number" required />
+            </div>
+          </div>
+          <div class="row">
+            <button class="btn btn-accent btn-sm" type="submit">সেটিংস সেভ করুন</button>
+            <button id="admResetDBBtn" class="btn btn-danger btn-sm" type="button">ডেমো রিসেট</button>
+            <button id="exitAdminBtn" class="btn btn-secondary btn-sm" type="button">ইউজার অ্যাপে ফিরুন</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- AUTH SECTION (REGISTER FIRST + LOGIN + NUMBER SEARCH) -->
+    <section id="authSection" class="card">
+      <div class="tabs">
+        <button id="showRegisterTab" class="tab-btn active" type="button">রেজিস্ট্রেশন</button>
+        <button id="showLoginTab" class="tab-btn" type="button">লগইন</button>
+      </div>
+
+      <form id="registerForm">
+        <div class="card-title">নতুন অ্যাকাউন্ট রেজিস্ট্রেশন</div>
+        <p class="muted" style="margin-bottom: 12px;">
+          নতুন অ্যাকাউন্ট রেজিস্ট্রেশন করলেই সাথে সাথে <strong>৳৫০০</strong> ওয়েলকাম বোনাস পাবেন। রেফার লিংক ব্যবহার করলে রেফারকারী পাবেন <strong>৳১০০</strong> বোনাস।
+        </p>
+        <div class="form-group">
+          <label for="regName">পূর্ণ নাম</label>
+          <input id="regName" type="text" placeholder="আপনার নাম লিখুন" required />
+        </div>
+        <div class="form-group">
+          <label for="regPhone">মোবাইল নম্বর (১১ ডিজিট)</label>
+          <input id="regPhone" type="tel" maxlength="11" placeholder="01XXXXXXXXX" required />
+        </div>
+        <div class="form-group">
+          <label for="regPass">পাসওয়ার্ড</label>
+          <input id="regPass" type="password" placeholder="পাসওয়ার্ড দিন" required />
+        </div>
+        <div class="form-group">
+          <label for="regPass2">পাসওয়ার্ড নিশ্চিত করুন</label>
+          <input id="regPass2" type="password" placeholder="আবার পাসওয়ার্ড লিখুন" required />
+        </div>
+        <div class="form-group">
+          <label for="regRefCode">রেফার কোড (ঐচ্ছিক)</label>
+          <input id="regRefCode" type="text" placeholder="যেমন: NX-1001" />
+        </div>
+        <button class="btn btn-primary" type="submit">রেজিস্ট্রেশন সম্পন্ন করুন</button>
+      </form>
+
+      <form id="loginForm" class="hidden">
+        <div class="card-title">অ্যাকাউন্টে লগইন করুন</div>
+        <div class="form-group">
+          <label for="loginPhoneSearch">নম্বর দিয়ে ইউজার খুঁজুন / লগইন নম্বর</label>
+          <div class="ref-box">
+            <input id="loginPhoneSearch" type="tel" maxlength="11" placeholder="01XXXXXXXXX লিখে খুঁজুন" />
+            <button id="searchUserBtn" class="btn btn-secondary btn-sm" type="button">খুঁজুন</button>
+          </div>
+          <div id="searchUserResult" class="muted" style="margin-top: 6px;"></div>
+        </div>
+        <div class="form-group">
+          <label for="loginPass">পাসওয়ার্ড</label>
+          <input id="loginPass" type="password" placeholder="আপনার পাসওয়ার্ড" required />
+        </div>
+        <button class="btn btn-primary" type="submit">লগইন করুন</button>
+      </form>
+    </section>
+
+    <!-- USER APP -->
+    <main id="userApp" class="hidden">
+      <div class="card">
+        <div class="row-between">
+          <div>
+            <div id="uName" style="font-size: 1.05rem; font-weight: 800;"></div>
+            <div id="uMeta" class="muted"></div>
+          </div>
+          <span id="uStatusBadge" class="badge badge-pending">Pending</span>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-label">বর্তমান ব্যালেন্স</div>
+          <div id="uBalance" class="stat-value">৳০</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">আজকের ভিডিও টাস্ক</div>
+          <div id="uVideoCount" class="stat-value">০ / ১০</div>
+        </div>
+      </div>
+
+      <section id="tabHome" class="card">
+        <div class="card-title">হোম ওভারভিউ</div>
+        <p class="muted" style="margin-bottom: 10px;">
+          • প্রথমবার রেজিস্ট্রেশনে <strong>৳৫০০</strong> ওয়েলকাম বোনাস যুক্ত হয়।<br />
+          • প্রতিদিন ৩০ সেকেন্ডের <strong>১০টি</strong> ভিডিও দেখে আয় করুন (প্রতি ভিডিও <strong>৳১০</strong>, ২৪ ঘণ্টায় রিফ্রেশ)।<br />
+          • অ্যাকাউন্ট এক্টিভ করতে <strong>৳৫২৫</strong> রিকোয়েস্ট পাঠান।
+        </p>
+        <div id="uRefSummary" class="muted"></div>
+      </section>
+
+      <section id="tabTasks" class="card hidden">
+        <div class="row-between" style="margin-bottom: 10px;">
+          <div class="card-title" style="margin-bottom: 0;">দৈনিক ভিডিও টাস্ক (৩০ সেকেন্ড)</div>
+          <span id="taskResetNote" class="muted"></span>
+        </div>
+        <div id="activeTimerBox" class="card" style="background: var(--card-2); margin-bottom: 12px; display: none;">
+          <div class="row-between">
+            <span id="timerTitle" style="font-weight: 700;">ভিডিও চলছে...</span>
+            <span id="timerClock" style="font-weight: 800; color: var(--accent);">৩০s</span>
+          </div>
+        </div>
+        <div id="videoList" class="video-list"></div>
+      </section>
+
+      <section id="tabRef" class="card hidden">
+        <div class="card-title">রেফারেল লিংক শেয়ার</div>
+        <p class="muted">
+          নিচের রেফারেল লিংক কপি করে বন্ধুকে পাঠান। আপনার লিংক দিয়ে কেউ নতুন রেজিস্ট্রেশন করলে সাথে সাথে আপনি <strong>৳১০০</strong> বোনাস পাবেন।
+        </p>
+        <div class="ref-box">
+          <input id="myRefLinkInput" type="text" readonly />
+          <button id="copyRefBtn" class="btn btn-primary btn-sm" type="button">কপি করুন</button>
+        </div>
+        <div id="refEarnedText" class="muted" style="margin-top: 10px;"></div>
+      </section>
+
+      <section id="tabWallet" class="card hidden">
+        <div class="card-title">৳৫২৫ অ্যাকাউন্ট এক্টিভেশন</div>
+        <p class="muted" style="margin-bottom: 10px;">
+          অ্যাকাউন্ট Active করতে ৳৫২৫ পেমেন্টের ট্রানজেকশন/নম্বর তথ্য সাবমিট করুন।
+        </p>
+        <form id="activationForm" style="margin-bottom: 18px;">
+          <div class="form-group">
+            <label for="actMethod">মাধ্যম</label>
+            <select id="actMethod">
+              <option value="bKash">bKash</option>
+              <option value="Nagad">Nagad</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="actTrx">ট্রানজেকশন আইডি / প্রেরক নম্বর</label>
+            <input id="actTrx" type="text" placeholder="যেমন: TRX889922" required />
+          </div>
+          <button class="btn btn-primary" type="submit">৳৫২৫ এক্টিভেশন রিকোয়েস্ট পাঠান</button>
+        </form>
+
+        <hr style="border: 0; border-top: 1px solid var(--border); margin: 14px 0;" />
+
+        <div class="card-title">উইথড্র রিকোয়েস্ট</div>
+        <form id="withdrawForm">
+          <div class="form-group">
+            <label for="wdMethod">ওয়ালেট মাধ্যম</label>
+            <select id="wdMethod">
+              <option value="bKash">bKash</option>
+              <option value="Nagad">Nagad</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="wdNumber">রিসিভ নম্বর</label>
+            <input id="wdNumber" type="tel" maxlength="11" placeholder="01XXXXXXXXX" required />
+          </div>
+          <div class="form-group">
+            <label for="wdAmount">পরিমাণ (৳)</label>
+            <input id="wdAmount" type="number" min="100" placeholder="যেমন: 500" required />
+          </div>
+          <button class="btn btn-secondary" type="submit">উইথড্র রিকোয়েস্ট পাঠান</button>
+        </form>
+
+        <div style="margin-top: 16px;">
+          <div class="card-title">আমার রিকোয়েস্ট হিস্টোরি</div>
+          <div id="userHistoryList"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <nav id="userBottomNav" class="bottom-nav hidden">
+    <button class="nav-btn active" data-tab="tabHome" type="button">হোম</button>
+    <button class="nav-btn" data-tab="tabTasks" type="button">ভিডিও টাস্ক</button>
+    <button class="nav-btn" data-tab="tabRef" type="button">রেফার</button>
+    <button class="nav-btn" data-tab="tabWallet" type="button">ওয়ালেট</button>
+  </nav>
+
+  <script>
+    const DB_KEY = "nexus_earn_db_v1";
+    const USER_SESSION_KEY = "nexus_earn_user_session_v1";
+    const ADMIN_AUTH_KEY = "nexus_earn_admin_auth_v1";
+    const ADMIN_PIN = "553322";
+    const DAY_MS = 24 * 60 * 60 * 1000;
+
+    let adminViewOpen = false;
+    let adminPinPromptOpen = false;
+    let activeVideoTimer = null;
+
+    function defaultDB() {
+      return {
+        adminBalance: 0,
+        settings: {
+          welcomeBonus: 500,
+          referralBonus: 100,
+          videoReward: 10,
+          videoDurationSec: 30,
+          dailyVideoLimit: 10,
+          activationFee: 525
+        },
+        users: [
+          {
+            id: "USR-1001",
+            name: "রাকিব হাসান",
+            phone: "01711111111",
+            password: "1234",
+            refCode: "NX-1001",
+            referredBy: null,
+            referralEarnings: 0,
+            balance: 500,
+            status: "Pending",
+            videosWatched: 0,
+            lastResetAt: Date.now()
+          }
+        ],
+        requests: [],
+        history: []
+      };
+    }
+
+    function loadDB() {
+      try {
+        const raw = localStorage.getItem(DB_KEY);
+        if (!raw) {
+          const fresh = defaultDB();
+          saveDB(fresh);
+          return fresh;
+        }
+        const parsed = JSON.parse(raw);
+        return {
+          adminBalance: Number(parsed.adminBalance || 0),
+          settings: { ...defaultDB().settings, ...(parsed.settings || {}) },
+          users: Array.isArray(parsed.users) ? parsed.users : [],
+          requests: Array.isArray(parsed.requests) ? parsed.requests : [],
+          history: Array.isArray(parsed.history) ? parsed.history : []
+        };
+      } catch (e) {
+        const fresh = defaultDB();
+        saveDB(fresh);
+        return fresh;
+      }
+    }
+
+    function saveDB(db) {
+      localStorage.setItem(DB_KEY, JSON.stringify(db));
+    }
+
+    function showNotice(msg, isError = false) {
+      const el = document.getElementById("appNotice");
+      el.textContent = msg;
+      el.style.display = "block";
+      el.style.background = isError ? "rgba(239, 68, 68, 0.16)" : "rgba(56, 189, 248, 0.14)";
+      el.style.borderColor = isError ? "rgba(239, 68, 68, 0.4)" : "rgba(56, 189, 248, 0.35)";
+      el.style.color = isError ? "#fca5a5" : "#bae6fd";
+      clearTimeout(showNotice._t);
+      showNotice._t = setTimeout(() => {
+        el.style.display = "none";
+      }, 4000);
+    }
+
+    function formatBdt(amount) {
+      return "৳" + Number(amount || 0).toLocaleString("bn-BD");
+    }
+
+    function getCurrentUser(db) {
+      const uid = localStorage.getItem(USER_SESSION_KEY);
+      if (!uid) return null;
+      const user = db.users.find(u => u.id === uid);
+      if (!user) return null;
+      refreshUserDailyTasks(user, db);
+      return user;
+    }
+
+    function refreshUserDailyTasks(user, db) {
+      const now = Date.now();
+      const last = Number(user.lastResetAt || now);
+      if (now - last >= DAY_MS) {
+        user.videosWatched = 0;
+        user.lastResetAt = now;
+        saveDB(db);
+      }
+    }
+
+    function isAdminAuthed() {
+      return localStorage.getItem(ADMIN_AUTH_KEY) === "true";
+    }
+
+    function addHistory(db, entry) {
+      db.history.unshift({
+        id: "HST-" + Date.now() + "-" + Math.floor(Math.random() * 1000),
+        createdAt: new Date().toLocaleString("bn-BD"),
+        ...entry
+      });
+    }
+
+    function renderAll() {
+      const db = loadDB();
+      const user = getCurrentUser(db);
+      const authedAdmin = isAdminAuthed();
+
+      const adminPinSection = document.getElementById("adminPinSection");
+      const adminSection = document.getElementById("adminSection");
+      const authSection = document.getElementById("authSection");
+      const userApp = document.getElementById("userApp");
+      const userBottomNav = document.getElementById("userBottomNav");
+      const topSessionArea = document.getElementById("topSessionArea");
+      const modeSubtitle = document.getElementById("modeSubtitle");
+
+      if (user) {
+        topSessionArea.innerHTML = '<button id="logoutUserBtn" class="btn btn-secondary btn-sm" type="button">লগআউট</button>';
+        const logoutBtn = document.getElementById("logoutUserBtn");
+        if (logoutBtn) {
+          logoutBtn.onclick = () => {
+            localStorage.removeItem(USER_SESSION_KEY);
+            showNotice("লগআউট সম্পন্ন হয়েছে।");
+            renderAll();
+          };
+        }
+      } else {
+        topSessionArea.innerHTML = "";
+      }
+
+      adminPinSection.classList.toggle("hidden", !adminPinPromptOpen);
+
+      if (adminViewOpen && authedAdmin) {
+        modeSubtitle.textContent = "গোপন অ্যাডমিন প্যানেল";
+        adminSection.classList.remove("hidden");
+        authSection.classList.add("hidden");
+        userApp.classList.add("hidden");
+        userBottomNav.classList.add("hidden");
+        renderAdmin(db);
+        return;
+      }
+
+      modeSubtitle.textContent = "ইউজার প্যানেল";
+      adminSection.classList.add("hidden");
+
+      if (!user) {
+        authSection.classList.remove("hidden");
+        userApp.classList.add("hidden");
+        userBottomNav.classList.add("hidden");
+      } else {
+        authSection.classList.add("hidden");
+        userApp.classList.remove("hidden");
+        userBottomNav.classList.remove("hidden");
+        renderUser(db, user);
+      }
+    }
+
+    function renderUser(db, user) {
+      document.getElementById("uName").textContent = user.name + " (" + user.phone + ")";
+      document.getElementById("uMeta").textContent = "ID: " + user.id + " • রেফার কোড: " + user.refCode;
+
+      const badge = document.getElementById("uStatusBadge");
+      badge.textContent = user.status;
+      badge.className = "badge " + (
+        user.status === "Active" ? "badge-active" :
+        user.status === "Rejected" ? "badge-rejected" : "badge-pending"
+      );
+
+      document.getElementById("uBalance").textContent = formatBdt(user.balance);
+      document.getElementById("uVideoCount").textContent =
+        Number(user.videosWatched || 0) + " / " + Number(db.settings.dailyVideoLimit || 10);
+
+      document.getElementById("uRefSummary").innerHTML =
+        "মোট রেফার আয়: <strong>" + formatBdt(user.referralEarnings || 0) + "</strong>" +
+        (user.referredBy ? " • রেফারদাতা: <strong>" + user.referredBy + "</strong>" : "");
+
+      const baseUrl = window.location.href.split("?")[0].split("#")[0];
+      document.getElementById("myRefLinkInput").value = baseUrl + "?ref=" + encodeURIComponent(user.refCode);
+      document.getElementById("refEarnedText").innerHTML =
+        "আপনার রেফার কোড: <strong>" + user.refCode + "</strong> • অর্জিত রেফার বোনাস: <strong>" + formatBdt(user.referralEarnings || 0) + "</strong>";
+
+      const remainingMs = Math.max(0, DAY_MS - (Date.now() - Number(user.lastResetAt || Date.now())));
+      const hrs = Math.floor(remainingMs / (1000 * 60 * 60));
+      const mins = Math.floor((remainingMs % (1000 * 60 * 60)) / (1000 * 60));
+      document.getElementById("taskResetNote").textContent = "রিসেট: " + hrs + "ঘ " + mins + "মি";
+
+      const videoList = document.getElementById("videoList");
+      videoList.innerHTML = "";
+      const limit = Number(db.settings.dailyVideoLimit || 10);
+      const reward = Number(db.settings.videoReward || 10);
+      const watched = Number(user.videosWatched || 0);
+
+      for (let i = 1; i <= limit; i++) {
+        const done = i <= watched;
+        const item = document.createElement("div");
+        item.className = "video-item";
+        item.innerHTML =
+          '<div>' +
+            '<div style="font-weight:700;">স্পন্সর ভিডিও #' + i + '</div>' +
+            '<div class="muted">' + db.settings.videoDurationSec + ' সেকেন্ড • আয়: ' + formatBdt(reward) + '</div>' +
+          '</div>' +
+          '<button class="btn btn-sm ' + (done ? "btn-secondary" : "btn-primary") + '" ' +
+            (done ? "disabled" : 'data-vid="' + i + '"') + ' type="button">' +
+            (done ? "সম্পন্ন" : "দেখুন") +
+          '</button>';
+        videoList.appendChild(item);
+      }
+
+      videoList.querySelectorAll("button[data-vid]").forEach(btn => {
+        btn.onclick = () => startVideoTask(Number(btn.getAttribute("data-vid")));
+      });
+
+      const histEl = document.getElementById("userHistoryList");
+      const myHist = db.history.filter(h => h.userId === user.id);
+      if (!myHist.length) {
+        histEl.innerHTML = '<div class="muted">এখনো কোনো রিকোয়েস্ট বা লেনদেন নেই।</div>';
+      } else {
+        histEl.innerHTML = myHist.map(h =>
+          '<div class="history-item">' +
+            '<div class="row-between">' +
+              '<strong>' + h.title + '</strong>' +
+              '<span class="badge ' + (
+                h.status === "Approved" || h.status === "Active" ? "badge-active" :
+                h.status === "Rejected" ? "badge-rejected" : "badge-pending"
+              ) + '">' + h.status + '</span>' +
+            '</div>' +
+            '<div class="muted" style="margin-top:4px;">' + h.detail + ' • ' + h.createdAt + '</div>' +
+          '</div>'
+        ).join("");
+      }
+    }
+
+    function startVideoTask(videoNumber) {
+      if (activeVideoTimer) {
+        showNotice("ইতিমধ্যে একটি ভিডিও চলছে, অনুগ্রহ করে শেষ হওয়া পর্যন্ত অপেক্ষা করুন।", true);
+        return;
+      }
+      const db = loadDB();
+      const user = getCurrentUser(db);
+      if (!user) return;
+
+      const limit = Number(db.settings.dailyVideoLimit || 10);
+      if (Number(user.videosWatched || 0) >= limit) {
+        showNotice("আজকের " + limit + "টি ভিডিও টাস্ক শেষ হয়েছে।", true);
+        return;
+      }
+
+      let secLeft = Number(db.settings.videoDurationSec || 30);
+      const timerBox = document.getElementById("activeTimerBox");
+      const timerTitle = document.getElementById("timerTitle");
+      const timerClock = document.getElementById("timerClock");
+
+      timerBox.style.display = "block";
+      timerTitle.textContent = "ভিডিও #" + videoNumber + " চলছে...";
+      timerClock.textContent = secLeft + "s";
+
+      activeVideoTimer = setInterval(() => {
+        secLeft -= 1;
+        timerClock.textContent = secLeft + "s";
+        if (secLeft <= 0) {
+          clearInterval(activeVideoTimer);
+          activeVideoTimer = null;
+          timerBox.style.display = "none";
+
+          const latestDB = loadDB();
+          const latestUser = getCurrentUser(latestDB);
+          if (!latestUser) return;
+
+          const reward = Number(latestDB.settings.videoReward || 10);
+          latestUser.videosWatched = Number(latestUser.videosWatched || 0) + 1;
+          latestUser.balance = Number(latestUser.balance || 0) + reward;
+          addHistory(latestDB, {
+            userId: latestUser.id,
+            title: "ভিডিও টাস্ক #" + videoNumber + " সম্পন্ন",
+            detail: "আয় +" + formatBdt(reward),
+            status: "Approved"
+          });
+          saveDB(latestDB);
+          showNotice("অভিনন্দন! ভিডিও দেখে " + formatBdt(reward) + " যোগ হয়েছে।");
+          renderAll();
+        }
+      }, 1000);
+    }
+
+    function renderAdmin(db) {
+      document.getElementById("admBalance").textContent = formatBdt(db.adminBalance || 0);
+      document.getElementById("admTotalUsers").textContent = String(db.users.length);
+      const pendingCount = db.requests.filter(r => r.status === "Pending").length;
+      document.getElementById("admPendingReqs").textContent = String(pendingCount);
+
+      document.getElementById("setWelcome").value = db.settings.welcomeBonus;
+      document.getElementById("setRef").value = db.settings.referralBonus;
+      document.getElementById("setVideoReward").value = db.settings.videoReward;
+      document.getElementById("setActivationFee").value = db.settings.activationFee;
+
+      const q = (document.getElementById("admPhoneSearch").value || "").trim();
+      const filteredUsers = q ? db.users.filter(u => u.phone.includes(q)) : db.users;
+      const usersList = document.getElementById("admUsersList");
+
+      if (!filteredUsers.length) {
+        usersList.innerHTML = '<div class="muted">কোনো ইউজার পাওয়া যায়নি।</div>';
+      } else {
+        usersList.innerHTML = filteredUsers.map(u =>
+          '<div class="admin-item" data-uid="' + u.id + '">' +
+            '<div class="row-between">' +
+              '<div>' +
+                '<strong>' + u.name + '</strong> <span class="muted">(' + u.phone + ')</span><br />' +
+                '<span class="muted">ID: ' + u.id + ' • ব্যালেন্স: <strong>' + formatBdt(u.balance) + '</strong> • ভিডিও: ' + (u.videosWatched || 0) + '/' + db.settings.dailyVideoLimit + '</span>' +
+              '</div>' +
+              '<span class="badge ' + (
+                u.status === "Active" ? "badge-active" :
+                u.status === "Rejected" ? "badge-rejected" : "badge-pending"
+              ) + '">' + u.status + '</span>' +
+            '</div>' +
+            '<div class="row">' +
+              '<select class="adm-status-sel" style="width:auto; padding:6px 10px; font-size:0.8rem;">' +
+                '<option value="Pending"' + (u.status === "Pending" ? " selected" : "") + '>Pending</option>' +
+                '<option value="Active"' + (u.status === "Active" ? " selected" : "") + '>Active</option>' +
+                '<option value="Rejected"' + (u.status === "Rejected" ? " selected" : "") + '>Rejected</option>' +
+              '</select>' +
+              '<input class="adm-bal-input" type="number" value="' + Number(u.balance || 0) + '" style="width:110px; padding:6px 8px; font-size:0.8rem;" />' +
+              '<button class="btn btn-accent btn-sm adm-save-user" type="button">নীরব সেভ</button>' +
+            '</div>' +
+          '</div>'
+        ).join("");
+
+        usersList.querySelectorAll(".adm-save-user").forEach(btn => {
+          btn.onclick = () => {
+            const card = btn.closest(".admin-item");
+            const uid = card.getAttribute("data-uid");
+            const statusVal = card.querySelector(".adm-status-sel").value;
+            const balVal = Number(card.querySelector(".adm-bal-input").value);
+
+            const latestDB = loadDB();
+            const target = latestDB.users.find(x => x.id === uid);
+            if (!target) return;
+            target.status = statusVal;
+            if (!Number.isNaN(balVal)) {
+              target.balance = balVal;
+            }
+            saveDB(latestDB);
+            showNotice("ইউজারের তথ্য নীরবে আপডেট করা হয়েছে।");
+            renderAdmin(latestDB);
+          };
+        });
+      }
+
+      const reqList = document.getElementById("admRequestsList");
+      if (!db.requests.length) {
+        reqList.innerHTML = '<div class="muted">কোনো রিকোয়েস্ট নেই।</div>';
+      } else {
+        reqList.innerHTML = db.requests.map(r =>
+          '<div class="admin-item" data-rid="' + r.id + '">' +
+            '<div class="row-between">' +
+              '<div>' +
+                '<strong>' + (r.type === "activation" ? "এক্টিভেশন রিকোয়েস্ট" : "উইথড্র রিকোয়েস্ট") + '</strong> — ' + formatBdt(r.amount) + '<br />' +
+                '<span class="muted">ইউজার: ' + r.userName + ' (' + r.userPhone + ') • ' + r.method + ': ' + r.info + '</span>' +
+              '</div>' +
+              '<span class="badge ' + (
+                r.status === "Approved" ? "badge-active" :
+                r.status === "Rejected" ? "badge-rejected" : "badge-pending"
+              ) + '">' + r.status + '</span>' +
+            '</div>' +
+            (r.status === "Pending" ?
+              '<div class="row">' +
+                '<button class="btn btn-primary btn-sm adm-req-approve" type="button">Approve</button>' +
+                '<button class="btn btn-danger btn-sm adm-req-reject" type="button">Reject</button>' +
+              '</div>' : '') +
+          '</div>'
+        ).join("");
+
+        reqList.querySelectorAll(".adm-req-approve").forEach(btn => {
+          btn.onclick = () => handleAdminRequest(btn.closest(".admin-item").getAttribute("data-rid"), "Approved");
+        });
+        reqList.querySelectorAll(".adm-req-reject").forEach(btn => {
+          btn.onclick = () => handleAdminRequest(btn.closest(".admin-item").getAttribute("data-rid"), "Rejected");
+        });
+      }
+    }
+
+    function handleAdminRequest(reqId, decision) {
+      const latestDB = loadDB();
+      const req = latestDB.requests.find(x => x.id === reqId);
+      if (!req || req.status !== "Pending") return;
+
+      const user = latestDB.users.find(u => u.id === req.userId);
+      req.status = decision;
+
+      if (req.type === "activation") {
+        if (decision === "Approved") {
+          if (user) user.status = "Active";
+          latestDB.adminBalance = Number(latestDB.adminBalance || 0) + Number(req.amount || 0);
+        }
+      } else if (req.type === "withdraw") {
+        if (decision === "Approved") {
+          latestDB.adminBalance = Number(latestDB.adminBalance || 0) + Number(req.amount || 0);
+        } else if (decision === "Rejected" && user) {
+          user.balance = Number(user.balance || 0) + Number(req.amount || 0);
+        }
+      }
+
+      const histItem = latestDB.history.find(h => h.reqId === req.id);
+      if (histItem) histItem.status = decision;
+
+      saveDB(latestDB);
+      showNotice("রিকোয়েস্ট " + decision + " করা হয়েছে।");
+      renderAdmin(latestDB);
+    }
+
+    // Event listeners
+    document.getElementById("openAdminPinBtn").onclick = () => {
+      if (isAdminAuthed()) {
+        adminViewOpen = !adminViewOpen;
+        adminPinPromptOpen = false;
+        renderAll();
+      } else {
+        adminPinPromptOpen = !adminPinPromptOpen;
+        renderAll();
+      }
+    };
+
+    document.getElementById("cancelAdminPinBtn").onclick = () => {
+      adminPinPromptOpen = false;
+      document.getElementById("adminPinInput").value = "";
+      renderAll();
+    };
+
+    document.getElementById("adminPinForm").onsubmit = (e) => {
+      e.preventDefault();
+      const pin = document.getElementById("adminPinInput").value.trim();
+      if (pin !== ADMIN_PIN) {
+        showNotice("ভুল অ্যাডমিন পিন!", true);
+        return;
+      }
+      localStorage.setItem(ADMIN_AUTH_KEY, "true");
+      adminPinPromptOpen = false;
+      adminViewOpen = true;
+      document.getElementById("adminPinInput").value = "";
+      showNotice("গোপন অ্যাডমিন প্যানেল খোলা হয়েছে।");
+      renderAll();
+    };
+
+    document.getElementById("exitAdminBtn").onclick = () => {
+      adminViewOpen = false;
+      renderAll();
+    };
+
+    document.getElementById("admPhoneSearch").oninput = () => {
+      renderAdmin(loadDB());
+    };
+
+    document.getElementById("admClearSearchBtn").onclick = () => {
+      document.getElementById("admPhoneSearch").value = "";
+      renderAdmin(loadDB());
+    };
+
+    document.getElementById("admAddUserForm").onsubmit = (e) => {
+      e.preventDefault();
+      const name = document.getElementById("newUName").value.trim();
+      const phone = document.getElementById("newUPhone").value.trim();
+      const password = document.getElementById("newUPass").value.trim();
+      const balance = Number(document.getElementById("newUBalance").value || 0);
+
+      if (!/^01\d{9}$/.test(phone)) {
+        showNotice("সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন।", true);
+        return;
+      }
+
+      const latestDB = loadDB();
+      if (latestDB.users.some(u => u.phone === phone)) {
+        showNotice("এই নম্বরে ইতিমধ্যে অ্যাকাউন্ট আছে।", true);
+        return;
+      }
+
+      const numPart = 1001 + latestDB.users.length;
+      latestDB.users.push({
+        id: "USR-" + numPart,
+        name,
+        phone,
+        password,
+        refCode: "NX-" + numPart,
+        referredBy: null,
+        referralEarnings: 0,
+        balance,
+        status: "Pending",
+        videosWatched: 0,
+        lastResetAt: Date.now()
+      });
+      saveDB(latestDB);
+      e.target.reset();
+      document.getElementById("newUPass").value = "1234";
+      document.getElementById("newUBalance").value = "500";
+      showNotice("নতুন ইউজার যুক্ত করা হয়েছে।");
+      renderAdmin(latestDB);
+    };
+
+    document.getElementById("admSettingsForm").onsubmit = (e) => {
+      e.preventDefault();
+      const latestDB = loadDB();
+      latestDB.settings.welcomeBonus = Number(document.getElementById("setWelcome").value || 0);
+      latestDB.settings.referralBonus = Number(document.getElementById("setRef").value || 0);
+      latestDB.settings.videoReward = Number(document.getElementById("setVideoReward").value || 0);
+      latestDB.settings.activationFee = Number(document.getElementById("setActivationFee").value || 0);
+      saveDB(latestDB);
+      showNotice("সেটিংস সেভ করা হয়েছে।");
+      renderAdmin(latestDB);
+    };
+
+    document.getElementById("admResetDBBtn").onclick = () => {
+      const fresh = defaultDB();
+      saveDB(fresh);
+      showNotice("ডেমো ডেটা রিসেট করা হয়েছে।");
+      renderAdmin(fresh);
+    };
+
+    // Auth tabs
+    const regTab = document.getElementById("showRegisterTab");
+    const loginTab = document.getElementById("showLoginTab");
+    const regForm = document.getElementById("registerForm");
+    const loginForm = document.getElementById("loginForm");
+
+    regTab.onclick = () => {
+      regTab.classList.add("active");
+      loginTab.classList.remove("active");
+      regForm.classList.remove("hidden");
+      loginForm.classList.add("hidden");
+    };
+
+    loginTab.onclick = () => {
+      loginTab.classList.add("active");
+      regTab.classList.remove("active");
+      loginForm.classList.remove("hidden");
+      regForm.classList.add("hidden");
+    };
+
+    document.getElementById("searchUserBtn").onclick = () => {
+      const phone = document.getElementById("loginPhoneSearch").value.trim();
+      const resEl = document.getElementById("searchUserResult");
+      const db = loadDB();
+      const found = db.users.find(u => u.phone === phone);
+      if (!phone) {
+        resEl.textContent = "অনুগ্রহ করে মোবাইল নম্বর লিখুন।";
+        return;
+      }
+      if (!found) {
+        resEl.textContent = "এই নম্বরে কোনো ইউজার পাওয়া যায়নি।";
+      } else {
+        resEl.innerHTML = 'পাওয়া গেছে: <strong>' + found.name + '</strong> • স্ট্যাটাস: <strong>' + found.status + '</strong>';
+      }
+    };
+
+    regForm.onsubmit = (e) => {
+      e.preventDefault();
+      const name = document.getElementById("regName").value.trim();
+      const phone = document.getElementById("regPhone").value.trim();
+      const pass = document.getElementById("regPass").value;
+      const pass2 = document.getElementById("regPass2").value;
+      const refCodeInput = document.getElementById("regRefCode").value.trim().toUpperCase();
+
+      if (!/^01\d{9}$/.test(phone)) {
+        showNotice("সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন।", true);
+        return;
+      }
+      if (pass.length < 4) {
+        showNotice("পাসওয়ার্ড অন্তত ৪ অক্ষরের হতে হবে।", true);
+        return;
+      }
+      if (pass !== pass2) {
+        showNotice("উভয় পাসওয়ার্ড এক হতে হবে।", true);
+        return;
+      }
+
+      const db = loadDB();
+      if (db.users.some(u => u.phone === phone)) {
+        showNotice("এই নম্বর দিয়ে ইতিমধ্যে অ্যাকাউন্ট খোলা আছে। লগইন করুন।", true);
+        return;
+      }
+
+      const welcomeBonus = Number(db.settings.welcomeBonus || 500);
+      const refBonus = Number(db.settings.referralBonus || 100);
+      const referrer = refCodeInput ? db.users.find(u => u.refCode.toUpperCase() === refCodeInput) : null;
+
+      if (referrer) {
+        referrer.balance = Number(referrer.balance || 0) + refBonus;
+        referrer.referralEarnings = Number(referrer.referralEarnings || 0) + refBonus;
+        addHistory(db, {
+          userId: referrer.id,
+          title: "রেফারেল বোনাস",
+          detail: name + " (" + phone + ") রেফার কোড ব্যবহার করেছেন • +" + formatBdt(refBonus),
+          status: "Approved"
+        });
+      }
+
+      const newUserId = "USR-" + (1001 + db.users.length + Math.floor(Math.random() * 90));
+      const newRefCode = "NX-" + (1001 + db.users.length + Math.floor(Math.random() * 90));
+
+      const newUser = {
+        id: newUserId,
+        name,
+        phone,
+        password: pass,
+        refCode: newRefCode,
+        referredBy: referrer ? referrer.refCode : null,
+        referralEarnings: 0,
+        balance: welcomeBonus,
+        status: "Pending",
+        videosWatched: 0,
+        lastResetAt: Date.now()
+      };
+
+      db.users.push(newUser);
+      addHistory(db, {
+        userId: newUser.id,
+        title: "ওয়েলকাম বোনাস",
+        detail: "প্রথমবার রেজিস্ট্রেশন বোনাস +" + formatBdt(welcomeBonus),
+        status: "Approved"
+      });
+      saveDB(db);
+      localStorage.setItem(USER_SESSION_KEY, newUser.id);
+      regForm.reset();
+      showNotice("রেজিস্ট্রেশন সফল! " + formatBdt(welcomeBonus) + " ওয়েলকাম বোনাস যুক্ত হয়েছে।");
+      renderAll();
+    };
+
+    loginForm.onsubmit = (e) => {
+      e.preventDefault();
+      const phone = document.getElementById("loginPhoneSearch").value.trim();
+      const pass = document.getElementById("loginPass").value;
+      const db = loadDB();
+      const user = db.users.find(u => u.phone === phone && u.password === pass);
+      if (!user) {
+        showNotice("মোবাইল নম্বর বা পাসওয়ার্ড সঠিক নয়।", true);
+        return;
+      }
+      localStorage.setItem(USER_SESSION_KEY, user.id);
+      loginForm.reset();
+      document.getElementById("searchUserResult").textContent = "";
+      showNotice("স্বাগতম, " + user.name + "!");
+      renderAll();
+    };
+
+    // Bottom navigation
+    document.querySelectorAll("#userBottomNav .nav-btn").forEach(btn => {
+      btn.onclick = () => {
+        const targetTab = btn.getAttribute("data-tab");
+        document.querySelectorAll("#userBottomNav .nav-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        ["tabHome", "tabTasks", "tabRef", "tabWallet"].forEach(tid => {
+          document.getElementById(tid).classList.toggle("hidden", tid !== targetTab);
+        });
+      };
+    });
+
+    // Copy referral link
+    document.getElementById("copyRefBtn").onclick = () => {
+      const input = document.getElementById("myRefLinkInput");
+      input.select();
+      input.setSelectionRange(0, 99999);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(input.value).catch(() => {});
+      }
+      try {
+        document.execCommand("copy");
+      } catch (e) {}
+      showNotice("রেফারেল লিংক কপি করা হয়েছে!");
+    };
+
+    // Activation request
+    document.getElementById("activationForm").onsubmit = (e) => {
+      e.preventDefault();
+      const db = loadDB();
+      const user = getCurrentUser(db);
+      if (!user) return;
+
+      const method = document.getElementById("actMethod").value;
+      const trx = document.getElementById("actTrx").value.trim();
+      const fee = Number(db.settings.activationFee || 525);
+      const reqId = "REQ-" + Date.now();
+
+      db.requests.unshift({
+        id: reqId,
+        type: "activation",
+        userId: user.id,
+        userName: user.name,
+        userPhone: user.phone,
+        method,
+        info: trx,
+        amount: fee,
+        status: "Pending"
+      });
+
+      addHistory(db, {
+        reqId,
+        userId: user.id,
+        title: "৳" + fee + " এক্টিভেশন রিকোয়েস্ট",
+        detail: method + " • " + trx,
+        status: "Pending"
+      });
+
+      saveDB(db);
+      e.target.reset();
+      showNotice("এক্টিভেশন রিকোয়েস্ট পাঠানো হয়েছে। অ্যাডমিন অনুমোদনের অপেক্ষায় আছে।");
+      renderAll();
+    };
+
+    // Withdraw request
+    document.getElementById("withdrawForm").onsubmit = (e) => {
+      e.preventDefault();
+      const db = loadDB();
+      const user = getCurrentUser(db);
+      if (!user) return;
+
+      const method = document.getElementById("wdMethod").value;
+      const number = document.getElementById("wdNumber").value.trim();
+      const amount = Number(document.getElementById("wdAmount").value || 0);
+
+      if (user.status !== "Active") {
+        showNotice("উইথড্র করতে আগে অ্যাকাউন্ট Active করুন।", true);
+        return;
+      }
+      if (!/^01\d{9}$/.test(number)) {
+        showNotice("সঠিক ১১ ডিজিটের রিসিভ নম্বর দিন।", true);
+        return;
+      }
+      if (amount < 100 || amount > Number(user.balance || 0)) {
+        showNotice("সঠিক পরিমাণ দিন (ব্যালেন্সের বেশি বা ১০০ টাকার কম নয়)।", true);
+        return;
+      }
+
+      const reqId = "REQ-" + Date.now();
+      user.balance = Number(user.balance || 0) - amount;
+
+      db.requests.unshift({
+        id: reqId,
+        type: "withdraw",
+        userId: user.id,
+        userName: user.name,
+        userPhone: user.phone,
+        method,
+        info: number,
+        amount,
+        status: "Pending"
+      });
+
+      addHistory(db, {
+        reqId,
+        userId: user.id,
+        title: "উইথড্র রিকোয়েস্ট (" + formatBdt(amount) + ")",
+        detail: method + " • " + number,
+        status: "Pending"
+      });
+
+      saveDB(db);
+      e.target.reset();
+      showNotice("উইথড্র রিকোয়েস্ট সফলভাবে জমা হয়েছে।");
+      renderAll();
+    };
+
+    // Prefill ref code from URL query if present
+    (function checkUrlRef() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const ref = params.get("ref");
+        if (ref) {
+          document.getElementById("regRefCode").value = ref;
+        }
+      } catch (e) {}
+    })();
+
+    renderAll();
+  </script>
+</body>
+</html>
